@@ -1,0 +1,6 @@
+streamlit>=1.66
+pandas>=2.2
+altair>=5.5
+requests>=2.32
+pymysql>=1.1
+sqlalchemy>=2.0
