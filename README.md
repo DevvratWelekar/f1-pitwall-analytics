@@ -14,14 +14,57 @@ OpenF1, Pandas, and Streamlit.
 ## Project structure
 
 ```text
-app_pages/                 Streamlit views
-pitwall/                   Shared database, configuration, and filter helpers
-scripts/                   Data extraction and maintenance commands
-sql/                       MySQL schema and analysis queries
-docs/                      ER diagram and project documentation
-data/raw/                  Raw OpenF1 JSON backup (created by extractor)
-.streamlit/                Streamlit theme and local secrets
-streamlit_app.py           Streamlit entry point
+.
+├── app_pages/
+│   ├── driver_profile.py       Driver stats and finishing-position trend
+│   ├── pit_wall.py             Pit-stop and tyre-stint leaderboards
+│   ├── race_explorer.py        Race results, weather, and tyre strategy
+│   ├── season_overview.py      Season KPIs, winners, and race summaries
+│   └── team_comparison.py      Team performance and pit-stop comparison
+├── data/
+│   └── raw/                    OpenF1 JSON backups (generated, Git-ignored)
+├── docs/
+│   └── ER_DIAGRAM.md           Database relationship diagram
+├── pitwall/
+│   ├── config.py               MySQL configuration loader
+│   ├── database.py             Shared SQLAlchemy engine and query helper
+│   └── filters.py              Shared dashboard filter helper
+├── scripts/
+│   └── extract_openf1.py       Fetch, transform, and load 2025 season data
+├── sql/
+│   ├── analysis_queries.sql    Reusable analysis queries
+│   └── schema.sql              MySQL schema, constraints, and indexes
+├── .streamlit/
+│   ├── config.toml             Theme and visual settings
+│   ├── secrets.toml.example    MySQL credentials template
+│   └── secrets.toml            Local credentials (not committed)
+├── README.md
+├── requirements.txt
+└── streamlit_app.py            App entry point and shared navigation/filters
+```
+
+## Dashboard structure
+
+The app uses Streamlit's multipage navigation. Global Grand Prix, team, and
+tyre-compound filters live in the sidebar and are shared across pages.
+
+| Page | Purpose |
+| --- | --- |
+| Season overview | Season KPIs, race winners, fastest pit stops, and hottest races |
+| Race explorer | Finishing results, pit stops, weather, and compound-colored stints |
+| Driver profile | Wins, podiums, DNFs, average position, and race-by-race trend |
+| Team comparison | Podiums, top-10 finishes, DNFs, and team-colored comparisons |
+| Pit wall leaderboards | Fastest stops, average crew time, longest stints, and race stop counts |
+
+## Data flow
+
+```text
+OpenF1 API
+    │ scripts/extract_openf1.py
+    ├── raw JSON backups ──> data/raw/
+    └── normalized season data ──> MySQL (f1_pit_wall)
+                                      │ pitwall/database.py
+                                      └── Streamlit pages in app_pages/
 ```
 
 ## Setup
