@@ -80,6 +80,11 @@ Set the connection values in `.streamlit/secrets.toml` using
 `.streamlit/secrets.toml.example` as a template. Keep the actual secrets file
 local; it is ignored by Git.
 
+For Streamlit Community Cloud, add the same `[mysql]` values under the app's
+**Settings > Secrets** instead of uploading `secrets.toml`. The database host
+must be reachable from the public Streamlit Cloud runtime; `localhost` refers
+to the app container, not your personal computer.
+
 To collect or refresh the 2025 season data, run:
 
 ```powershell

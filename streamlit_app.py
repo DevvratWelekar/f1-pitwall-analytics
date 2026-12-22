@@ -38,10 +38,13 @@ try:
     )["compound"].tolist()
 except (SQLAlchemyError, KeyError, RuntimeError) as error:
     st.error(
-        "Could not load the MySQL database. Check MySQL is running and "
-        "the credentials in `.streamlit/secrets.toml` are correct."
+        "Could not load the MySQL database. Check the configured host, "
+        "network access, and Streamlit secrets."
     )
-    st.caption(f"Details: {type(error).__name__}")
+    if isinstance(error, RuntimeError):
+        st.caption(str(error))
+    else:
+        st.caption(f"Details: {type(error).__name__}")
     st.stop()
 
 with st.sidebar:
